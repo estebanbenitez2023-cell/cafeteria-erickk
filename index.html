@@ -5,22 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cafetería Erick — Nuestra Carta</title>
 
-    <!-- Tipografías de Google Fonts (títulos + cuerpo) -->
+    <!-- Fase 1: Tipografías de Google Fonts (títulos y cuerpo) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
 
     <style>
-        /* Fase 1: Variables en :root (HEX, RGB y HSL) */
+        /* Fase 1: Variables CSS en :root (HEX, RGB y HSL) */
         :root {
-            --color-cafe-oscuro: #3e2723;                 /* HEX */
-            --color-crema-fondo: rgb(253, 250, 246);      /* RGB */
-            --color-acento: hsl(30, 62%, 55%);            /* HSL */
-            --color-verde-bosque: hsl(163, 33%, 28%);     /* HSL */
-            --color-frutos-rojos: rgb(138, 59, 74);       /* RGB */
-            --color-caramelo: #b06d2c;                    /* HEX */
-            --color-crema-tarjeta: #ffffff;
-            --color-crema-suave: hsl(31, 52%, 91%);
+            --color-cafe-oscuro: #3e2723;              /* HEX */
+            --color-cafe-medio: #8c4a27;               /* HEX */
+            --color-crema-fondo: rgb(253, 250, 246);   /* RGB */
+            --color-frutos-rojos: rgb(138, 59, 74);    /* RGB */
+            --color-acento: hsl(30, 62%, 55%);         /* HSL */
+            --color-verde-bosque: hsl(163, 33%, 28%);  /* HSL */
+            --color-crema-suave: hsl(31, 52%, 91%);    /* HSL */
+            --color-caramelo: #b06d2c;
+            --color-tarjeta: #ffffff;
             --color-texto: #2c1e18;
             --color-texto-suave: #5c493e;
             --color-whatsapp: #25d366;
@@ -29,7 +30,7 @@
             --sombra-hover: 0 12px 26px rgba(62, 39, 35, 0.16);
         }
 
-        /* Fase 1: Reset con box-sizing: border-box */
+        /* Fase 1: Reset universal con box-sizing: border-box */
         *, *::before, *::after {
             box-sizing: border-box;
         }
@@ -40,23 +41,24 @@
         }
 
         body {
+            margin: 0;
             font-family: 'Lato', Arial, sans-serif;
+            font-size: 1rem;
             background-color: var(--color-crema-fondo);
             color: var(--color-texto);
             line-height: 1.6;
-            margin: 0;
         }
 
         h1, h2, h3 {
+            margin-top: 0;
             font-family: 'Playfair Display', Georgia, serif;
             line-height: 1.2;
-            margin-top: 0;
         }
 
         /* Header superior */
         .site-header {
             background-color: var(--color-cafe-oscuro);
-            color: var(--color-crema-fondo);
+            color: var(--color-crema-suave);
             border-bottom: 4px solid var(--color-acento);
         }
 
@@ -82,7 +84,7 @@
 
         .brand-sub {
             display: block;
-            font-family: 'Lato', sans-serif;
+            font-family: 'Lato', Arial, sans-serif;
             font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 1.8px;
@@ -104,16 +106,16 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
         }
 
-        /* Fase 2: Combinador de hijo directo nav > a */
+        /* Fase 2: Combinador de hijo directo */
         nav > a {
             color: var(--color-crema-suave);
             text-decoration: none;
             font-size: 0.95rem;
             font-weight: 700;
-            padding: 0.45em 0.95em; /* em para espaciado interno encapsulado */
+            padding: 0.45em 0.95em; /* em encapsulado */
             border-radius: 999px;
             border: 1px solid transparent;
-            transition: background-color 0.2s ease, color 0.2s ease;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
         }
 
         nav > a:hover {
@@ -122,42 +124,17 @@
         }
 
         nav > a:active {
-            transform: scale(0.97);
+            transform: scale(0.96);
         }
 
-        /* Fase 5: :first-child en lista de categorías */
-        .category-list {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.6rem;
-            padding: 0;
-            margin: 1rem 0 0;
-        }
-
-        .category-list li {
-            font-size: 0.9rem;
-            padding: 0.35em 0.85em;
-            border-radius: 999px;
-            background-color: rgba(255, 255, 255, 0.14);
-            color: #ffffff;
-        }
-
-        .category-list li:first-child {
-            background-color: var(--color-acento);
-            color: var(--color-cafe-oscuro);
-            font-weight: 700;
-        }
-
-        /* Fase 3: Hero Section centrado con solo 3 líneas de Flexbox en el padre */
+        /* Fase 3: Hero Section centrado con 3 líneas de Flexbox en el padre */
         .hero-section {
-            min-height: 44vh;
-            background: linear-gradient(135deg, #3e2723 0%, #5d3a2c 55%, #8c4a27 100%);
-            color: #ffffff;
             display: flex;
             justify-content: center;
             align-items: center;
+            min-height: 44vh;
+            background: linear-gradient(135deg, #3e2723 0%, #5d3a2c 55%, #8c4a27 100%);
+            color: #ffffff;
         }
 
         .hero-content {
@@ -191,40 +168,65 @@
             margin-bottom: 1.5rem;
         }
 
+        /* Fase 5: :first-child en lista de categorías */
+        .category-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0;
+            margin: 1.2rem 0 0;
+        }
+
+        .category-list li {
+            font-size: 0.9rem;
+            padding: 0.35em 0.85em;
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+
+        .category-list li:first-child {
+            background-color: var(--color-acento);
+            color: var(--color-cafe-oscuro);
+            font-weight: 700;
+        }
+
         /* Fase 2 & 5: Especificidad (clase vs tag.clase vs #id) y estados */
-        .btn-pedido {
+        .btn-especifico {
             display: inline-block;
             background-color: var(--color-acento);
             color: var(--color-cafe-oscuro);
             text-decoration: none;
             font-weight: 700;
             font-size: 0.95rem;
-            padding: 0.7em 1.4em;
+            padding: 0.7em 1.35em;
             border-radius: 8px;
             border: 2px solid transparent;
             cursor: pointer;
+            transition: transform 0.15s ease, filter 0.2s ease;
         }
 
-        /* Mayor especificidad que .btn-pedido (tag + clase) */
-        button.btn-pedido {
+        button.btn-especifico {
             background-color: var(--color-verde-bosque);
             color: #ffffff;
         }
 
-        #btn-destacado.btn-pedido {
+        #btn-prioridad.btn-especifico {
             background-color: var(--color-acento);
             color: var(--color-cafe-oscuro);
         }
 
-        .btn-pedido:hover {
+        .btn-especifico:hover {
             filter: brightness(1.06);
         }
 
-        .btn-pedido:active {
+        .btn-especifico:active {
             transform: translateY(2px);
         }
 
-        /* Buscador / filtro con :focus */
+        /* Buscador con :focus */
         .search-bar {
             max-width: 1120px;
             width: 92%;
@@ -237,7 +239,7 @@
 
         .search-input {
             flex: 1 1 260px;
-            font-family: 'Lato', sans-serif;
+            font-family: 'Lato', Arial, sans-serif;
             font-size: 1rem;
             padding: 0.75em 1em;
             border: 2px solid #d7c7b8;
@@ -299,16 +301,16 @@
             gap: 1.25rem;
         }
 
-        /* Fase 4: Tarjeta con modelo de caja + position: relative */
+        /* Fase 4: Tarjeta con modelo de caja y position: relative */
         .menu-card {
             position: relative;
             flex: 1 1 280px;
             margin: 0.25rem;
             padding: 2.2rem 1.35rem 1.35rem;
             border: 1px solid #e2d4c8;
-            border-top: 5px solid var(--color-cafe-oscuro);
+            border-top: 5px solid var(--color-cafe-medio);
             border-radius: 12px;
-            background-color: var(--color-crema-tarjeta);
+            background-color: var(--color-tarjeta);
             box-shadow: var(--sombra-suave);
             display: flex;
             flex-direction: column;
@@ -337,7 +339,7 @@
             padding: 0.25em 0.65em;
             border-radius: 999px;
             color: #ffffff;
-            background-color: var(--color-cafe-oscuro);
+            background-color: var(--color-cafe-medio);
         }
 
         .menu-card.bebidas .card-badge { background-color: var(--color-verde-bosque); }
@@ -434,7 +436,7 @@
             <p class="hero-subtitle">
                 Granos de origen seleccionado, tostados cada semana y preparados con cariño. Elegí tu favorito y disfrutá.
             </p>
-            <a id="btn-destacado" href="#cafes" class="btn-pedido">Ver nuestra carta</a>
+            <a id="btn-prioridad" href="#cafes" class="btn-especifico">Ver nuestra carta</a>
             <ul class="category-list">
                 <li>Cafés</li>
                 <li>Bebidas</li>
@@ -452,7 +454,7 @@
             placeholder="Buscar en la carta (ej. Cappuccino, Brownie, Cold brew)..."
             aria-label="Buscar producto en la carta"
         >
-        <button type="button" class="btn-pedido" onclick="limpiarFiltro()">Limpiar</button>
+        <button type="button" class="btn-especifico" onclick="limpiarFiltro()">Limpiar</button>
     </div>
 
     <main>
