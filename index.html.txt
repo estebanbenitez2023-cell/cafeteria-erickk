@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafetería Erick — Nuestra Carta</title>
+
+    <!-- Tipografías de Google Fonts (títulos + cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* Fase 1: Variables en :root (HEX, RGB y HSL) */
+        :root {
+            --color-cafe-oscuro: #3e2723;                 /* HEX */
+            --color-crema-fondo: rgb(253, 250, 246);      /* RGB */
+            --color-acento: hsl(30, 62%, 55%);            /* HSL */
+            --color-verde-bosque: hsl(163, 33%, 28%);     /* HSL */
+            --color-frutos-rojos: rgb(138, 59, 74);       /* RGB */
+            --color-caramelo: #b06d2c;                    /* HEX */
+            --color-crema-tarjeta: #ffffff;
+            --color-crema-suave: hsl(31, 52%, 91%);
+            --color-texto: #2c1e18;
+            --color-texto-suave: #5c493e;
+            --color-whatsapp: #25d366;
+            --color-whatsapp-hover: #1ebe57;
+            --sombra-suave: 0 6px 18px rgba(62, 39, 35, 0.08);
+            --sombra-hover: 0 12px 26px rgba(62, 39, 35, 0.16);
+        }
+
+        /* Fase 1: Reset con box-sizing: border-box */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px; /* Base para rem */
+        }
+
+        body {
+            font-family: 'Lato', Arial, sans-serif;
+            background-color: var(--color-crema-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            line-height: 1.2;
+            margin-top: 0;
+        }
+
+        /* Header superior */
+        .site-header {
+            background-color: var(--color-cafe-oscuro);
+            color: var(--color-crema-fondo);
+            border-bottom: 4px solid var(--color-acento);
+        }
+
+        .header-container {
+            max-width: 1120px;
+            width: 92%;
+            margin: 0 auto;
+            padding: 0.9rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .brand-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .brand-sub {
+            display: block;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: #f3c693;
+        }
+
+        /* Fase 2 & 4: <nav> sticky por encima de las tarjetas */
+        nav.main-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--color-cafe-oscuro);
+            border-bottom: 2px solid var(--color-acento);
+            padding: 0.65rem 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        }
+
+        /* Fase 2: Combinador de hijo directo nav > a */
+        nav > a {
+            color: var(--color-crema-suave);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 0.45em 0.95em; /* em para espaciado interno encapsulado */
+            border-radius: 999px;
+            border: 1px solid transparent;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        nav > a:hover {
+            background-color: var(--color-acento);
+            color: var(--color-cafe-oscuro);
+        }
+
+        nav > a:active {
+            transform: scale(0.97);
+        }
+
+        /* Fase 5: :first-child en lista de categorías */
+        .category-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0;
+            margin: 1rem 0 0;
+        }
+
+        .category-list li {
+            font-size: 0.9rem;
+            padding: 0.35em 0.85em;
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+
+        .category-list li:first-child {
+            background-color: var(--color-acento);
+            color: var(--color-cafe-oscuro);
+            font-weight: 700;
+        }
+
+        /* Fase 3: Hero Section centrado con solo 3 líneas de Flexbox en el padre */
+        .hero-section {
+            min-height: 44vh;
+            background: linear-gradient(135deg, #3e2723 0%, #5d3a2c 55%, #8c4a27 100%);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 680px;
+            text-align: center;
+            padding: 3rem 1.5rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #f3c693;
+            border: 1px solid #f3c693;
+            padding: 0.35em 1em;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1em;
+            font-style: italic;
+            color: #f5ebe0;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Fase 2 & 5: Especificidad (clase vs tag.clase vs #id) y estados */
+        .btn-pedido {
+            display: inline-block;
+            background-color: var(--color-acento);
+            color: var(--color-cafe-oscuro);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.7em 1.4em;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        /* Mayor especificidad que .btn-pedido (tag + clase) */
+        button.btn-pedido {
+            background-color: var(--color-verde-bosque);
+            color: #ffffff;
+        }
+
+        #btn-destacado.btn-pedido {
+            background-color: var(--color-acento);
+            color: var(--color-cafe-oscuro);
+        }
+
+        .btn-pedido:hover {
+            filter: brightness(1.06);
+        }
+
+        .btn-pedido:active {
+            transform: translateY(2px);
+        }
+
+        /* Buscador / filtro con :focus */
+        .search-bar {
+            max-width: 1120px;
+            width: 92%;
+            margin: 2rem auto 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1 1 260px;
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            padding: 0.75em 1em;
+            border: 2px solid #d7c7b8;
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: var(--color-texto);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-verde-bosque);
+            box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.25);
+        }
+
+        /* Contenedor principal */
+        main {
+            max-width: 1120px;
+            width: 92%;
+            margin: 0 auto;
+            padding: 2rem 0 4rem;
+        }
+
+        .menu-section {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            border-radius: 14px;
+            scroll-margin-top: 80px;
+        }
+
+        /* Fase 5: :nth-child(even) en secciones alternas */
+        .menu-section:nth-child(even) {
+            background-color: var(--color-crema-suave);
+        }
+
+        .section-header {
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--color-cafe-oscuro);
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--color-cafe-oscuro);
+        }
+
+        .section-header.bebidas { border-bottom-color: var(--color-verde-bosque); }
+        .section-header.bebidas h2 { color: var(--color-verde-bosque); }
+
+        .section-header.pasteleria { border-bottom-color: var(--color-frutos-rojos); }
+        .section-header.pasteleria h2 { color: var(--color-frutos-rojos); }
+
+        .section-header.desayunos { border-bottom-color: var(--color-caramelo); }
+        .section-header.desayunos h2 { color: var(--color-caramelo); }
+
+        /* Fase 3: Galería con Flexbox y flex-wrap */
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+
+        /* Fase 4: Tarjeta con modelo de caja + position: relative */
+        .menu-card {
+            position: relative;
+            flex: 1 1 280px;
+            margin: 0.25rem;
+            padding: 2.2rem 1.35rem 1.35rem;
+            border: 1px solid #e2d4c8;
+            border-top: 5px solid var(--color-cafe-oscuro);
+            border-radius: 12px;
+            background-color: var(--color-crema-tarjeta);
+            box-shadow: var(--sombra-suave);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--sombra-hover);
+        }
+
+        .menu-card.bebidas { border-top-color: var(--color-verde-bosque); }
+        .menu-card.pasteleria { border-top-color: var(--color-frutos-rojos); }
+        .menu-card.desayunos { border-top-color: var(--color-caramelo); }
+
+        /* Badge en esquina superior derecha con position: absolute */
+        .card-badge {
+            position: absolute;
+            top: 0.8rem;
+            right: 0.8rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 0.25em 0.65em;
+            border-radius: 999px;
+            color: #ffffff;
+            background-color: var(--color-cafe-oscuro);
+        }
+
+        .menu-card.bebidas .card-badge { background-color: var(--color-verde-bosque); }
+        .menu-card.pasteleria .card-badge { background-color: var(--color-frutos-rojos); }
+        .menu-card.desayunos .card-badge { background-color: var(--color-caramelo); }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .card-desc {
+            color: var(--color-texto-suave);
+            font-size: 0.96rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: flex-end;
+            border-top: 1px dashed #e2d4c8;
+            padding-top: 0.75rem;
+        }
+
+        .card-price {
+            font-weight: 700;
+            font-size: 1.15rem;
+            background-color: var(--color-crema-suave);
+            padding: 0.25em 0.7em;
+            border-radius: 6px;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--color-cafe-oscuro);
+            color: var(--color-crema-suave);
+            text-align: center;
+            padding: 2rem 1.2rem;
+            border-top: 4px solid var(--color-acento);
+        }
+
+        /* Botón flotante WhatsApp */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 1.4rem;
+            right: 1.4rem;
+            z-index: 900;
+            background-color: var(--color-whatsapp);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 0.75em 1.2em;
+            border-radius: 999px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        .whatsapp-btn:hover {
+            background-color: var(--color-whatsapp-hover);
+        }
+
+        .whatsapp-btn:active {
+            transform: scale(0.96);
+        }
+
+        @media (max-width: 600px) {
+            .hero-content h1 {
+                font-size: 2.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+            <a href="#inicio" class="brand-title">
+                Cafetería Erick
+                <span class="brand-sub">Hecho a mano • DESDE 2010</span>
+            </a>
+        </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#cafes">Cafés</a>
+        <a href="#bebidas">Bebidas</a>
+        <a href="#pasteleria">Pastelería</a>
+        <a href="#desayunos">Desayunos</a>
+    </nav>
+
+    <section id="inicio" class="hero-section">
+        <div class="hero-content">
+            <span class="hero-badge">Hecho a mano • DESDE 2010</span>
+            <h1>Cafetería Erick</h1>
+            <p class="hero-subtitle">
+                Granos de origen seleccionado, tostados cada semana y preparados con cariño. Elegí tu favorito y disfrutá.
+            </p>
+            <a id="btn-destacado" href="#cafes" class="btn-pedido">Ver nuestra carta</a>
+            <ul class="category-list">
+                <li>Cafés</li>
+                <li>Bebidas</li>
+                <li>Pastelería</li>
+                <li>Desayunos</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="search-bar">
+        <input
+            id="buscador-carta"
+            class="search-input"
+            type="search"
+            placeholder="Buscar en la carta (ej. Cappuccino, Brownie, Cold brew)..."
+            aria-label="Buscar producto en la carta"
+        >
+        <button type="button" class="btn-pedido" onclick="limpiarFiltro()">Limpiar</button>
+    </div>
+
+    <main>
+        <section id="cafes" class="menu-section">
+            <div class="section-header">
+                <h2>Cafés</h2>
+            </div>
+            <div class="cards-grid">
+                <article class="menu-card">
+                    <span class="card-badge">CLÁSICO</span>
+                    <div>
+                        <h3 class="card-title">Espresso doble</h3>
+                        <p class="card-desc">Intenso y aromático, con crema espesa y notas de chocolate.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">$ 2.500</span>
+                    </div>
+                </article>
+
+                <article class="menu-card">
+                    <span class="card-badge">CON LECHE</span>
+                    <div>
+                        <h3 class="card-title">Cappuccino</h3>
+                        <p class="card-desc">Espresso, leche vaporizada y una capa generosa de espuma.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">$ 3.200</span>
+                    </div>
+                </article>
+
+                <article class="menu-card">
+                    <span class="card-badge">SUAVE</span>
+                    <div>
+                        <h3 class="card-title">Latte vainilla</h3>
+                        <p class="card-desc">Leche cremosa con jarabe natural de vainilla.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">$ 3.600</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="bebidas" class="menu-section">
+            <div class="section-header bebidas">
+                <h2>Bebidas</h2>
+            </div>
+            <div class="cards-grid">
+                <article class="menu-card bebidas">
+                    <span class="card-badge">FRÍA</span>
+                    <div>
+                        <h3 class="card-title">Cold brew</h3>
+                        <p class="card-desc">Infusión en frío durante 18 horas, servida con hielo.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">$ 3.400</span>
+                    </div>
+                </article>
+
+                <article class="menu-card bebidas">
+                    <span class="card-badge">TÉ</span>
+                    <div>
+                        <h3 class="card-title">Té de jengibre y limón</h3>
+                        <p class="card-desc">Infusión caliente con miel de la casa.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">$ 2.200</span>
+                    </div>
+                </article>
+
+                <article class="menu-card bebidas">
+                    <span class="card-badge">FRESCO</span>
+                    <div>
+                        <h3 class="card-title">Limonada de menta</h3>
+                        <p class="card-desc">Limón recién exprimido, menta fresca y un toque de jengibre.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">$ 2.800</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="pasteleria" class="menu-section">
+            <div class="section-header pasteleria">
+                <h2>Pastelería</h2>
+            </div>
+            <div class="cards-grid">
+                <article class="menu-card pasteleria">
+                    <span class="card-badge">TORTA</span>
+                    <div>
+                        <h3 class="card-title">Cheesecake de frutos rojos</h3>
+                        <p class="card-desc">Base crocante y cobertura de frutos rojos caseros.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">$ 3.900</span>
+                    </div>
+                </article>
+
+                <article class="menu-card pasteleria">
+                    <span class="card-badge">SIN TACC</span>
+                    <div>
+                        <h3 class="card-title">Brownie de chocolate</h3>
+                        <p class="card-desc">Húmedo por dentro, con nueces tostadas y sal marina.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">$ 2.900</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="desayunos" class="menu-section">
+            <div class="section-header desayunos">
+                <h2>Desayunos</h2>
+            </div>
+            <div class="cards-grid">
+                <article class="menu-card desayunos">
+                    <span class="card-badge">SALADO</span>
+                    <div>
+                        <h3 class="card-title">Tostado completo</h3>
+                        <p class="card-desc">Pan de masa madre, jamón, queso y huevo a la plancha.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">$ 4.100</span>
+                    </div>
+                </article>
+
+                <article class="menu-card desayunos">
+                    <span class="card-badge">DULCE</span>
+                    <div>
+                        <h3 class="card-title">Bowl de granola</h3>
+                        <p class="card-desc">Yogur natural, granola casera y frutas de estación.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">$ 3.800</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p><strong>Cafetería Erick</strong> — Abierto de lunes a sábado, 8:00 a 20:00</p>
+        <p>Av. Siempre Viva 742. Reservas por WhatsApp.</p>
+    </footer>
+
+    <a href="https://wa.me/5490000000000?text=Hola%20Cafeter%C3%ADa%20Erick%2C%20quiero%20hacer%20una%20reserva"
+       class="whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer">
+        💬 Reservas
+    </a>
+
+    <script>
+        const inputBusqueda = document.getElementById('buscador-carta');
+        const tarjetas = document.querySelectorAll('.menu-card');
+
+        inputBusqueda.addEventListener('input', () => {
+            const termino = inputBusqueda.value.trim().toLowerCase();
+            tarjetas.forEach((card) => {
+                const texto = card.textContent.toLowerCase();
+                card.style.display = texto.includes(termino) ? 'flex' : 'none';
+            });
+        });
+
+        function limpiarFiltro() {
+            inputBusqueda.value = '';
+            tarjetas.forEach((card) => {
+                card.style.display = 'flex';
+            });
+            inputBusqueda.focus();
+        }
+    </script>
+</body>
+</html>
